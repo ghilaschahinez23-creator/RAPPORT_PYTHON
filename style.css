@@ -1,0 +1,61 @@
+:root{--fond:#1e1e1e;--barre:#252526;--activite:#333333;--onglets:#2d2d2d;--bord:#3c3c3c;--texte:#d4d4d4;--gris:#858585;--bleu:#007acc}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:var(--fond);color:var(--texte);font:13px/1.45 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+pre,code,input{font:14px/1.55 Consolas,"Cascadia Code",Menlo,"DejaVu Sans Mono",monospace}
+button{font:inherit;color:var(--texte);background:#3a3d41;border:0;border-radius:2px;padding:4px 11px;cursor:pointer}
+button:hover{background:#45494e}
+button:disabled{opacity:.5;cursor:default}
+button.principal{background:#0e639c;color:#fff}
+button.principal:not(:disabled):hover{background:#1177bb}
+[hidden]{display:none!important}
+.titre{display:flex;align-items:center;justify-content:center;position:relative;height:32px;flex:none;background:#3c3c3c;color:#ccc;font-size:12px;padding:0 64px;white-space:nowrap;overflow:hidden}
+.points{position:absolute;left:12px;display:flex;gap:7px}
+.points i{width:11px;height:11px;border-radius:50%;background:#ff5f56}
+.points i:nth-child(2){background:#ffbd2e}.points i:nth-child(3){background:#27c93f}
+.atelier{flex:1;display:flex;min-height:0}
+.activite{width:48px;flex:none;background:var(--activite);display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:14px}
+.activite svg{width:25px;height:25px;fill:none;stroke:#858585;stroke-width:1.5}
+.activite svg.actif{stroke:#fff}
+.explorateur{width:220px;flex:none;background:var(--barre);overflow:auto}
+.explorateur h2{font-size:11px;font-weight:400;color:#bbb;padding:10px 18px}
+.dossier{font-size:11px;font-weight:700;padding:3px 8px}
+.explorateur ul{list-style:none}
+.explorateur button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;background:none;border-radius:0;padding:3px 8px 3px 22px}
+.explorateur button:hover{background:#2a2d2e}
+.explorateur button[aria-current=true]{background:#37373d;color:#fff}
+.explorateur small{color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.py{color:#ffd43b;font-weight:700;font-size:11px}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+.onglets{display:flex;justify-content:space-between;align-items:stretch;background:var(--barre);flex:none;flex-wrap:wrap}
+.onglet{display:flex;align-items:center;gap:8px;background:var(--fond);border-top:1px solid var(--bleu);padding:7px 18px}
+.actions{display:flex;gap:6px;align-items:center;padding:4px 10px}
+.fil{color:var(--gris);padding:3px 16px;font-size:12px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.editeur{flex:1 1 55%;display:flex;align-items:flex-start;overflow:auto;min-height:0}
+#numeros{color:var(--gris);text-align:right;padding:4px 16px 16px 12px;user-select:none;min-width:52px;position:sticky;left:0;background:var(--fond)}
+.editeur pre+pre{padding:4px 20px 16px 0;tab-size:4}
+.kw{color:#c586c0}.def{color:#569cd6}.str{color:#ce9178}.com{color:#6a9955}.num{color:#b5cea8}.fn{color:#dcdcaa}.typ{color:#4ec9b0}
+.panneau{flex:1 1 45%;display:flex;flex-direction:column;border-top:1px solid var(--bord);min-height:150px}
+.panneau-tete{display:flex;justify-content:space-between;align-items:center;padding:4px 14px;font-size:11px;flex:none}
+.panneau-tete .actif{border-bottom:1px solid #e7e7e7;padding-bottom:2px}
+.panneau-tete button{background:none;padding:2px 8px}
+.terminal{flex:1;overflow:auto;padding:4px 16px 14px}
+#sortie{white-space:pre-wrap;overflow-wrap:anywhere}
+.invite{color:#23d18b}.saisie{color:#3b8eea}.erreur{color:#f48771}.info{color:var(--gris)}
+#saisie{display:flex;gap:8px;align-items:center;margin-top:6px}
+#saisie label{color:#23d18b;font-weight:700}
+#valeur{flex:1;min-width:0;background:#3c3c3c;color:#fff;border:1px solid var(--bleu);padding:3px 8px;outline:0}
+.etat{display:flex;justify-content:space-between;background:var(--bleu);color:#fff;font-size:12px;padding:2px 12px;flex:none;gap:12px;white-space:nowrap;overflow:hidden}
+.etat .droite{display:flex;gap:18px}
+:focus-visible{outline:1px solid var(--bleu);outline-offset:-1px}
+@media (max-width:720px){
+  .activite{display:none}
+  .atelier{flex-direction:column}
+  .explorateur{width:100%;max-height:none;overflow-x:auto;overflow-y:hidden}
+  .explorateur h2,.dossier,.explorateur small{display:none}
+  .explorateur ul{display:flex}
+  .explorateur button{padding:8px 12px;white-space:nowrap}
+  main{min-height:0}
+  .etat .droite span:not(:first-child){display:none}
+  .titre{justify-content:flex-start;font-size:11px;padding:0 8px 0 66px}
+}
